@@ -1,0 +1,18 @@
+// CREATE ORDER
+curl -X POST http://localhost:8089/orders \
+-H "Content-Type: application/json" \
+-d '{"customerId":1, "product":"Laptop"}'
+
+
+// CREATE A CUSTOMER FRO INSIDE ORDER MICROSERVICE
+curl -X POST http://localhost:8089/orders/customers \
+-H "Content-Type: application/json" \
+-d '{"name": "Alice","email":"alice@gmail.com"}'
+
+// UPDATE A CUSTOMER FROM INSIDE ORDER MICROSERVICE
+curl -X PUT http://localhost:8089/orders/customers/1 \
+-H "Content-Type: application/json" \
+-d '{"name": "Alice Smith","email":"aliceUpdated@email.com"}'
+
+// DELETE A CUSTOMER FROM INSIDE ORDER MICROSERVICE
+curl -X DELETE http://localhost:8089/orders/customers/1
